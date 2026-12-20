@@ -1,0 +1,81 @@
+/* The loading image and gallery use frames from the same exterior film. */
+#boot {
+  --pageEdge: max(6.5vw,24px,env(safe-area-inset-left));
+  text-align:left;align-items:flex-start;justify-content:space-between;
+  padding:max(6vh,26px,env(safe-area-inset-top)) var(--pageEdge) max(6vh,22px,env(safe-area-inset-bottom));
+  background:linear-gradient(90deg,#041f20c9 0%,#0d262657 51%,#0b201e05 90%),linear-gradient(0deg,#051b1fbd,transparent 47%,#18252310),url(../photos/01.webp) center 45% /cover no-repeat,#102e2c;
+}
+#boot .bootSchool{display:flex;align-items:center;gap:16px;font:600 19px/1.35 var(--serif);letter-spacing:.14em}
+#boot .bootSchool .seal{color:var(--gold);width:48px;height:48px}
+#boot .bootSchool small{display:block;margin:4px 0 0;font:12px/1.6 system-ui,sans-serif;opacity:.9;letter-spacing:.2em}
+#boot .bootMain{padding:0 0 2vh}
+#boot h1{font:600 clamp(42px,6.1vw,108px)/1.23 var(--serif);letter-spacing:.08em;margin:0 0 18px -.02em;text-shadow:0 3px 20px #071a1a28}
+#boot .bootMain p{color:#fffcf4;margin:0 0 clamp(26px,6vh,70px);font-size:clamp(14px,1.24vw,23px);letter-spacing:.14em}
+#boot #track{width:min(382px,81vw);height:3px;background:#ffffff52}
+#boot #status{margin-top:12px;color:#fff5dc;font-variant-numeric:tabular-nums}
+#boot.failure .bootMain p{margin:0 0 14px}
+#boot.failure #status{max-width:min(460px,84vw);font-size:14px}
+#boot .moreLinks{color:white;gap:clamp(12px,2.2vw,34px);flex-wrap:wrap}
+#boot .moreLinks a{font-size:13px;text-decoration:none;border-bottom:1px solid #ffffff80;padding:5px 0;letter-spacing:.04em}
+#boot .moreLinks a:hover,#boot .moreLinks a:focus-visible{border-color:var(--gold);color:var(--gold)}
+#tryAgain{padding:8px 22px;background:var(--gold);color:#123532;margin-top:12px}
+.moreLinks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.moreLinks a,#help a{color:inherit;text-underline-offset:4px}
+.panel .moreLinks{color:#235244;font-weight:600;font-size:13px;margin:12px 0 10px}
+.panel .moreLinks a:hover{color:#964a2c}
+#hud .attribution,.osm{pointer-events:auto;text-decoration:none}
+#hud .attribution:hover,.osm:hover{text-decoration:underline}
+#dock #quickTour{color:#ffe3ac}
+#dock #quickTour svg{width:16px}
+#caption{position:absolute;bottom:calc(100% - 32px);width:max-content;max-width:min(44vw,670px);text-align:center;padding:9px 15px;background:#091d1fbe;color:white;border-radius:12px;font:500 clamp(14px,1.16vw,19px)/1.6 "Microsoft YaHei",sans-serif;letter-spacing:.04em;text-shadow:0 2px 3px #07161490;text-wrap:balance}
+#hud:has(#caption:not([hidden])) #tip{visibility:hidden}
+#hud:has(#progress:not([hidden])) #quickTour{display:none}
+@media(max-width:1000px){#dock button{padding:0 12px}#dock #road span{display:none}#dock #quickTour span{display:none}}
+@media(max-width:760px),(max-height:480px){
+  #dock button{padding:0 10px}
+  #dock #quickTour,#dock #road{padding:0 9px}
+  #caption{bottom:calc(100% + 9px);max-width:50vw;padding:6px 10px;font-size:12px}
+  #boot .bootSchool{font-size:16px;gap:10px}
+  #boot .bootSchool .seal{width:37px;height:37px}
+  #boot .bootSchool small{font-size:10px}
+  #boot{background-position:58% 50%;--pageEdge:max(6vw,20px,env(safe-area-inset-left))}
+  #boot .moreLinks a{font-size:12px}
+}
+@media(max-width:550px){
+  #boot{background-image:linear-gradient(0deg,#031917d1 2%,#06202450 82%,#18282244),url(../photos/01.webp)}
+  #boot h1{font-size:clamp(36px,11vw,58px)}
+  #boot #status{font-size:12px}
+  #boot .bootMain p{font-size:13px;letter-spacing:.06em}
+  #boot .moreLinks{gap:17px}
+  #caption{max-width:calc(100vw - 42px)}
+  body.touch #caption{max-width:calc(100vw - 46px)}
+  body.touch #hud:has(#caption:not([hidden])) #joystick,
+  body.touch #hud:has(#caption:not([hidden])) #altControls{visibility:hidden}
+  body:not(.touch) #hud:has(#caption:not([hidden])) #mini{visibility:hidden}
+}
+@media(max-height:480px){
+  #boot{padding-block:14px;overflow:auto;gap:12px}
+  #boot .bootSchool{font-size:14px}
+  #boot h1{font-size:34px;margin-bottom:7px}
+  #boot .bootMain{padding:0}
+  #boot .bootMain p{font-size:12px;margin-bottom:13px}
+  #boot #status,#boot.failure #status{margin:6px 0 0;font-size:12px;line-height:1.5}
+  #boot .moreLinks a{font-size:11px}
+  #caption{max-width:51vw;line-height:1.45}
+}
+@media(max-height:335px){#boot .bootSchool,#boot .bootMain p{display:none}}
+
+/* Make room for the shot description on compact displays. */
+@media(max-width:850px),(max-height:480px){
+ #hud:has(#caption:not([hidden])) #readout{display:none}
+ #hud:has(#caption:not([hidden])) #caption{bottom:calc(100% + 12px)}
+}
+@media(max-width:610px){
+ #hud:has(#caption:not([hidden])) #mini{visibility:hidden}
+ body #hud:has(#caption:not([hidden])) .attribution{bottom:calc(138px + env(safe-area-inset-bottom));font-size:9px}
+ #hud:has(#caption:not([hidden])) #caption{max-width:calc(100vw - 36px);padding:7px 10px}
+}
+@media(max-width:365px){
+ #dock button{padding-inline:7px}
+ #dock #quickTour,#dock #road {padding-inline:5px}
+}

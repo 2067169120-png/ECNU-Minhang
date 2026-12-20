@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bin binary
+*.jpg binary
+*.webp binary
+*.png binary
+*.blend binary
+docs/data/** linguist-generated=true
+docs/src/manifest.js linguist-generated=true

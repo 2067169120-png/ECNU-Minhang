@@ -1,0 +1,122 @@
+{
+  "scene": [
+    "scene.json",
+    "json"
+  ],
+  "plantsJSON": [
+    "plants.json",
+    "json"
+  ],
+  "sky": [
+    "sky.webp",
+    "webp"
+  ],
+  "facade": [
+    "facade.webp",
+    "webp"
+  ],
+  "contact": [
+    "contact.png",
+    "png"
+  ],
+  "trees": [
+    "trees.webp",
+    "webp"
+  ],
+  "letters": [
+    "letters.bin",
+    "gzip"
+  ],
+  "propsJSON": [
+    "props.json",
+    "json"
+  ],
+  "poses": [
+    "poses.bin",
+    "gzip"
+  ],
+  "props": [
+    "props.bin",
+    "gzip"
+  ],
+  "grain": [
+    "grain.png",
+    "png"
+  ],
+  "surfaces": [
+    "surfaces.bin",
+    "gzip"
+  ],
+  "plantGeo": [
+    "plants.bin",
+    "gzip"
+  ],
+  "instances": [
+    "instances.bin",
+    "gzip"
+  ],
+  "level0": [
+    "level0.bin",
+    "gzip"
+  ],
+  "level1": [
+    "level1.bin",
+    "gzip"
+  ],
+  "level2": [
+    "level2.bin",
+    "gzip"
+  ],
+  "level3": [
+    "level3.bin",
+    "gzip"
+  ],
+  "level4": [
+    "level4.bin",
+    "gzip"
+  ],
+  "air": [
+    "air.bin",
+    "gzip"
+  ],
+  "places": [
+    "places.json",
+    "json"
+  ],
+  "walk": [
+    "walk.bin",
+    "gzip"
+  ],
+  "streets": [
+    "streets.bin",
+    "gzip"
+  ],
+  "links": [
+    "links.bin",
+    "gzip"
+  ],
+  "grid": [
+    "walk.json",
+    "json"
+  ],
+  "plan": [
+    "plan.webp",
+    "webp"
+  ],
+  "film": [
+    "film.json",
+    "json"
+  ],
+  "flights": [
+    "flights.bin",
+    "gzip"
+  ],
+  "ground": [
+    "ground.webp",
+    "webp"
+  ],
+  "campus": [
+    "campus.json",
+    "json"
+  ]
+}

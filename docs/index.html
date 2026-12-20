@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; font-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="在华东师范大学闵行校区步行、飞行，沿樱桃河经过光华门、生态岛和图书馆。可搜索 281 个地点，或跟随 45 个镜头看校园。">
+<meta name="theme-color" content="#102f2b">
+<meta property="og:title" content="沿着樱桃河 · 华东师范大学闵行校区">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://2067169120-png.github.io/ECNU-Minhang/photos/05.webp">
+<title>沿着樱桃河 · 华东师范大学闵行校区 | 三维漫游</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="image" href="photos/01.webp">
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/public.css">
+<script defer src="src/manifest.js"></script>
+<script defer src="src/chapters.js"></script>
+<script defer src="src/loader.js"></script>
+<script defer src="src/shaders.js"></script>
+<script defer src="src/engine.js"></script>
+<script defer src="src/itinerary.js"></script>
+<script defer src="src/walk.js"></script>
+<script defer src="src/film.js"></script>
+<script defer src="src/atlas.js"></script>
+<script defer src="src/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-seal" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 16q4 3 10 1l2-3h14l2 3q6 2 10-1m-28 1q9 3 18 0M6 21h36m-34 1v10m32-10v10M11 32v-4a3 3 0 0 1 6 0v3m2-1v-3a5 5 0 0 1 10 0v5m2 0v-4a3 3 0 0 1 6 0v3M6 36c8 0 11-4 18-1s11 3 18 0M12 40c8-4 12-1 18 1m-16-28c5 0 7-2 10-5 3 3 5 5 10 5"/><circle cx="24" cy="5" r="1" fill="currentColor"/></g></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></symbol>
+ <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M6 13l2-4 4-2 3 5 4 1m-7-6-2 7 5 3 1 5M10 14l-2 5-3 3"/></symbol>
+ <symbol id="i-fly" viewBox="0 0 24 24"><path d="M2.5 10.5 22 3l-7 18-4-8-8.5-2.5Zm8.5 2.5L22 3"/></symbol>
+ <symbol id="i-road" viewBox="0 0 24 24"><path d="M6 3 2 21M18 3l4 18M12 3v3m0 4v4m0 4v3"/></symbol>
+ <symbol id="i-tour" viewBox="0 0 24 24"><path d="M3 15c4-4 6-3 9-1s5 3 9-1M3 20c4-4 6-3 9-1s5 3 9-1M9 3v8l7-4z"/></symbol>
+ <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.9 2.9 0 1 1 4.4 2.5c-1 .5-1.6.9-1.6 2.3m0 3h.01"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12C6 3 18 3 22 12 18 21 6 21 2 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9v11h5v-7h4v7h5V9"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.4" d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 11 7-7 7 7m-7-7v16"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="i-center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle fill="currentColor" cx="12" cy="12" r="1.7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+ <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H17a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9.5"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+ <symbol id="i-photo" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+</svg>
+<main aria-label="三维校园漫游">
+ <canvas id="view" tabindex="0" aria-label="三维场景。拖动环顾，W A S D 移动，F 切换飞行，M 打开地图"></canvas>
+ <canvas id="wayfinder" aria-hidden="true"></canvas>
+ <div id="shade"></div>
+ <div id="hud" inert>
+  <header id="bar">
+   <button class="brand" id="home" title="回到光华门 · Home" aria-label="回到光华门">
+    <svg class="seal"><use href="#i-seal"/></svg>
+    <span><strong>沿着樱桃河</strong><small>华东师范大学 · 闵行校区</small></span>
+   </button>
+   <nav class="glass" aria-label="漫游工具">
+    <button id="openMap" title="校园地图与地标跳转 · M" aria-label="地图与地标"><svg><use href="#i-map"/></svg><span>地图与地标</span></button>
+    <button id="openTour" title="沿河导览 · T" aria-label="校园导览"><svg><use href="#i-tour"/></svg><span>导览</span></button>
+    <i></i>
+    <button id="openSettings" title="光照与画质" aria-label="光照与画质"><svg><use href="#i-settings"/></svg></button>
+    <button id="openHelp" title="操作帮助 · ?" aria-label="操作帮助"><svg><use href="#i-help"/></svg></button>
+    <button id="full" title="全屏" aria-label="切换全屏"><svg><use href="#i-full"/></svg></button>
+   </nav>
+  </header>
+  <section id="progress" class="glass" hidden>
+   <span id="directionIcon"><svg><use href="#i-up"/></svg></span>
+   <div id="journey"><strong id="routeName"></strong><span id="routeInfo"></span></div>
+   <button id="playRoute" title="播放或暂停"><svg><use href="#i-play"/></svg></button>
+   <button id="stopRoute" title="结束导览或导航 · Esc"><svg><use href="#i-close"/></svg></button>
+   <div id="scrub"><div id="cutControls" hidden>
+    <button id="prevCut" title="上一个镜头 · [" aria-label="上一个镜头"><svg><use href="#i-next"/></svg></button>
+    <button id="nextCut" title="下一个镜头 · ]" aria-label="下一个镜头"><svg><use href="#i-next"/></svg></button></div><input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="导览进度"></div>
+  </section>
+  <button class="glass" id="mini" aria-label="打开校园地图" title="放大地图 · M">
+   <canvas id="minimap"></canvas>
+   <div class="north"><span>N</span><b></b></div>
+   <div id="here"><svg><use href="#i-pin"/></svg><span id="nearby">光华门</span><svg><use href="#i-next"/></svg></div>
+  </button>
+  <div id="centerLower">
+   <div id="caption" hidden></div>
+   <div id="tip"><kbd>W A S D</kbd> 移动 <span>·</span> 拖动环顾 <span>·</span> <kbd>Shift</kbd> 加速 <span>·</span> <kbd>F</kbd> 切换模式</div>
+   <div id="dock" class="glass">
+    <button id="walk" aria-pressed="true" title="步行 · F"><svg><use href="#i-walk"/></svg>步行</button>
+    <button id="fly" aria-pressed="false" title="飞行 · F"><svg><use href="#i-fly"/></svg>飞行</button>
+    <i></i>
+     <button id="quickTour" title="从第一镜开始 4 分钟导览" aria-label="影片巡游"><svg><use href="#i-play"/></svg><span>影片巡游</span></button>
+     <button id="road" title="回到最近道路 · R" aria-label="回到道路"><svg><use href="#i-road"/></svg><span>回到道路</span></button>
+   </div>
+  </div>
+  <div id="lowerRight">
+   <div id="readout"></div>
+   <button class="glass" id="clean" title="隐藏界面 · H" aria-label="隐藏界面"><svg><use href="#i-eye"/></svg></button>
+  </div>
+  <div id="touchControls">
+   <div id="joystick" aria-label="拖动摇杆移动"><b></b></div>
+   <div id="altControls" hidden><button id="goUp" title="上升"><svg><use href="#i-up"/></svg></button><button id="goDown" title="下降"><svg class="flip"><use href="#i-up"/></svg></button></div>
+  </div>
+  <a class="attribution" href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© OpenStreetMap contributors · ODbL</a>
+ </div>
+ <button id="restore" class="glass" hidden title="显示界面 · H" aria-label="显示界面"><svg><use href="#i-eye"/></svg></button>
+ <div id="toast" role="status" aria-live="polite" hidden></div>
+ <dialog id="atlas" aria-label="地图与地标">
+  <div class="mapGrid">
+   <section id="directory">
+    <header class="panelHead"><h2>校园地图</h2><small id="count"></small><button class="close mobileOnly" data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></header>
+    <label class="search"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="搜一教、研 8、车棚、车篮…" aria-label="搜索地标、楼门或停车区" autocomplete="off"></label>
+    <div id="filters">
+     <div id="groups" role="group" aria-label="地点类型"></div>
+     <div id="filterLine">
+      <select id="district" aria-label="按区域筛选"></select>
+      <button id="sortNear" aria-pressed="false" title="按距当前位置的直线距离排序">离我最近</button>
+     </div>
+    </div>
+    <div id="landmarks"></div>
+   </section>
+   <section id="paper">
+    <canvas id="mapLarge" aria-label="校园总图，点击任意位置选点，拖动平移，滚轮缩放"></canvas>
+    <button class="close" data-close aria-label="关闭地图" title="关闭 · Esc"><svg><use href="#i-close"/></svg></button>
+    <div class="north"><span>N</span><b></b></div>
+    <div id="mapTools"><button id="zoomIn" title="放大">＋</button><button id="zoomOut" title="缩小">−</button><button id="locate" title="定位到我"><svg><use href="#i-center"/></svg></button><button id="fit" title="全校"><svg><use href="#i-full"/></svg></button></div>
+    <small id="mapLegend">放大查看楼门和停车区 · 点击选点</small>
+    <a class="osm" href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© OpenStreetMap contributors · ODbL</a>
+   </section>
+   <footer id="selected">
+    <div class="where"><div class="placeLine"><strong id="placeName"></strong><button id="related" hidden></button></div><p id="placeNote"></p></div>
+    <div class="actions">
+     <button id="jumpWalk" class="primary"><svg><use href="#i-walk"/></svg>步行跳转</button>
+     <button id="jumpFly"><svg><use href="#i-fly"/></svg>空中查看</button>
+     <button id="navigate"><svg><use href="#i-route"/></svg>步行导航</button>
+    </div>
+   </footer>
+  </div>
+ </dialog>
+ <dialog id="tourMenu" class="panel" aria-labelledby="tourTitle">
+  <header class="panelHead"><h2 id="tourTitle">校园导览</h2><button class="close" data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></header>
+  <div class="moreLinks"><a href="gallery.html">浏览 45 张分镜</a><a href="https://github.com/2067169120-png/ECNU-Minhang" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <h3>步行短线</h3>
+  <section id="strolls" aria-label="步行短线"></section>
+  <h3>空中导览</h3>
+  <button class="feature" id="tourRiver"><svg><use href="#i-tour"/></svg><span><strong>顺着樱桃河</strong><small>从化学楼南岸出发，掠过生态岛与活动中心，抵达夏雨厅北岸。连续低空飞行约 1 分 45 秒。</small></span><svg><use href="#i-next"/></svg></button>
+  <button class="feature" id="tourFilm"><svg><use href="#i-photo"/></svg><span><strong>影片机位巡游</strong><small id="filmSummary">跟随影片的摄影机轨迹，穿行校门、教学区、生活区与操场。</small></span><svg><use href="#i-next"/></svg></button>
+  <label for="chapters" class="chapterLabel">选择影片起点</label>
+  <div class="chapterBar"><select id="chapters" aria-label="选择影片镜头"></select><button class="primary" id="tourFrom">从此播放</button></div>
+  <p class="aside">点上方播放键暂停或继续，点 × 结束。拖动进度条或点左右箭头切换镜头，拖动画面可接管。键盘可用空格、[ 和 ]、Esc。</p>
+ </dialog>
+ <dialog id="settings" class="panel" aria-labelledby="setTitle">
+  <header class="panelHead"><h2 id="setTitle">光照与画质</h2><button class="close" data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></header>
+  <h3>天光</h3>
+  <div class="choices" id="phase"><button data-phase="1">晨光</button><button data-phase="0">晴昼</button><button data-phase="2">晚霞</button></div>
+  <h3>渲染精度</h3>
+  <div class="choices" id="quality"><button data-quality="0">轻量</button><button data-quality="1">均衡</button><button data-quality="2">精细</button></div>
+  <p id="qualityHint" class="aside"></p>
+  <label class="slider">视野角度 <input type="range" id="fov" min="32" max="80" step="1" value="51"><output id="degrees">51°</output></label>
+  <label class="toggle"><input id="motion" type="checkbox" checked> 水面微波与枝叶摆动</label>
+  <label class="toggle"><input id="touch" type="checkbox"> 显示触控摇杆</label>
+  <button class="outline" id="reset">恢复默认设置</button>
+ </dialog>
+ <dialog id="help" class="panel" aria-labelledby="helpTitle">
+  <header class="panelHead"><h2 id="helpTitle">操作帮助</h2><button class="close" data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></header>
+  <div class="moreLinks"><a href="gallery.html">分镜相册</a><a href="https://github.com/2067169120-png/ECNU-Minhang/releases/latest" rel="noopener" target="_blank">模型与离线版 ↗</a><a href="https://github.com/2067169120-png/ECNU-Minhang" rel="noopener" target="_blank">GitHub ↗</a></div>
+  <dl>
+   <dt>移动</dt><dd><kbd>W A S D</kbd> 前后左右，按住 <kbd>Shift</kbd> 加速</dd>
+   <dt>环顾</dt><dd>按住鼠标拖动或用方向键，滚轮调整视野。双击场景锁定鼠标，按 <kbd>Esc</kbd> 释放。</dd>
+   <dt>模式</dt><dd><kbd>F</kbd> 切换步行和飞行。飞行时 <kbd>E</kbd> 或空格上升，<kbd>Q</kbd> 下降。</dd>
+   <dt>地图</dt><dd><kbd>M</kbd> 搜索地标、楼门或停车区。可点选地图，直接跳转或规划步行路线，再按播放键自动行走。</dd>
+   <dt>直达</dt><dd>数字 <kbd>1</kbd> 至 <kbd>5</kbd> 依次为光华门、图书馆广场、生态岛、活动中心、绿化材大楼。<kbd>6</kbd> 图书馆正门，<kbd>7</kbd> 一教东门，<kbd>8</kbd> 书塔单车，<kbd>9</kbd> 研究生公寓车棚，<kbd>0</kbd> 本科生公寓一号楼。</dd>
+   <dt>定位</dt><dd><kbd>R</kbd> 回到最近道路，<kbd>Home</kbd> 回光华门。<kbd>Esc</kbd> 结束导航或导览。</dd>
+   <dt>视图</dt><dd><kbd>T</kbd> 导览，<kbd>H</kbd> 隐藏或恢复界面，<kbd>?</kbd> 打开帮助。</dd>
+   <dt>书签</dt><dd>从地图跳到固定地点，或从指定镜头起播后，收藏当前网址即可下次直达。</dd>
+   <dt>触控</dt><dd>左侧摇杆移动，右侧拖动环顾。飞行时用升降键调整高度。</dd>
+  </dl>
+  <p class="aside">校园室外模型，含不同时期外观与推演细部。步行可到楼门前，低飞遇楼请先上升。路线仅用于虚拟场景，真实通行条件请以现场为准。</p>
+  <details><summary>项目与数据说明</summary><p>底图与部分几何来自 © OpenStreetMap contributors，ODbL 1.0。模型与植物取自本项目 Blender 工程。漫游只加载本站的场景资源。<a href="https://github.com/2067169120-png/ECNU-Minhang/blob/main/CREDITS.md" target="_blank" rel="noopener">查看署名与来源</a>。</p><button class="outline" id="osmData">保存随附的校园底图数据</button></details>
+ </dialog>
+ <section id="boot" aria-label="载入三维校园">
+  <div class="bootSchool"><svg class="seal"><use href="#i-seal"/></svg><span>华东师范大学<small>闵行校区 · 三维漫游</small></span></div>
+  <div class="bootMain">
+   <h1>沿着樱桃河</h1>
+   <p>从光华门出发，沿河走到书塔下。</p>
+   <div id="track"><span></span></div>
+   <div id="status" role="status">正在准备校园场景…</div>
+   <button id="tryAgain" hidden>重新载入</button>
+   <noscript>本站使用 JavaScript 和 WebGL 2。也可以下载 Blender 工程。</noscript>
+  </div>
+  <div class="moreLinks"><a href="gallery.html">分镜相册</a><a href="https://github.com/2067169120-png/ECNU-Minhang/releases/latest" rel="noopener" target="_blank">模型与离线版 ↗</a><a href="https://github.com/2067169120-png/ECNU-Minhang" rel="noopener" target="_blank">GitHub ↗</a></div>
+ </section>
+</main>
+</body>
+</html>
