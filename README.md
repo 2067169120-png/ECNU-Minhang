@@ -1,6 +1,6 @@
 # 沿着樱桃河 · 华东师范大学闵行校区
 
-**[进入三维校园](https://2067169120-png.github.io/ECNU-Minhang/)**　·　[45 张分镜](https://2067169120-png.github.io/ECNU-Minhang/gallery.html)　·　[下载离线漫游](https://github.com/2067169120-png/ECNU-Minhang/releases/latest/download/ECNU-Walk.zip)　·　[下载 Blender 工程](https://github.com/2067169120-png/ECNU-Minhang/releases/latest/download/ECNU-Blender.zip)　·　[从源码运行](BUILD.md)
+**[进入三维校园](https://2067169120-png.github.io/ECNU-Minhang/)**　·　[▶ B 站正片](https://www.bilibili.com/video/BV17NUHzFETp/)　·　[45 张分镜](https://2067169120-png.github.io/ECNU-Minhang/gallery.html)　·　[下载离线漫游](https://github.com/2067169120-png/ECNU-Minhang/releases/latest/download/ECNU-Walk.zip)　·　[下载 Blender 工程](https://github.com/2067169120-png/ECNU-Minhang/releases/latest/download/ECNU-Blender.zip)　·　[从源码运行](BUILD.md)
 
 ![正对光华门，沿着西引桥看向校内](guide/05.jpg)
 
